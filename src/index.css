@@ -1,0 +1,80 @@
+@import 'tailwindcss';
+
+/* Tema claro (padrão) e escuro: o ThemeContext troca o atributo data-theme no <html>. */
+:root {
+  color-scheme: light;
+  --pagina: #f9f9f7;
+  --superficie: #fcfcfb;
+  --superficie-2: #f3f2ee;
+  --tinta: #0b0b0b;
+  --tinta-2: #52514e;
+  --tinta-3: #6c6a64;
+  --grade: #e1e0d9;
+  --borda: rgba(11, 11, 11, 0.1);
+  --serie-1: #2a78d6;
+  --serie-2: #eb6834;
+  --texto-ok: #006300;
+  --texto-critico: #b02a2a;
+  --foco: #2a78d6;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --pagina: #0d0d0d;
+  --superficie: #1a1a19;
+  --superficie-2: #232322;
+  --tinta: #f0efec;
+  --tinta-2: #c3c2b7;
+  --tinta-3: #a3a29a;
+  --grade: #2c2c2a;
+  --borda: rgba(255, 255, 255, 0.1);
+  --serie-1: #3987e5;
+  --serie-2: #d95926;
+  --texto-ok: #0ca30c;
+  --texto-critico: #e66767;
+  --foco: #3987e5;
+}
+
+@theme inline {
+  --color-pagina: var(--pagina);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-tinta: var(--tinta);
+  --color-tinta-2: var(--tinta-2);
+  --color-tinta-3: var(--tinta-3);
+  --color-grade: var(--grade);
+  --color-borda: var(--borda);
+  --color-serie-1: var(--serie-1);
+  --color-serie-2: var(--serie-2);
+  --color-texto-ok: var(--texto-ok);
+  --color-texto-critico: var(--texto-critico);
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body {
+  background: var(--pagina);
+  color: var(--tinta);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* alvos de toque de pelo menos 44 px no celular */
+.toque {
+  min-height: 44px;
+  min-width: 44px;
+}
